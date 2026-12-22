@@ -1,0 +1,15 @@
+.walkthrough > div > p:last-child { max-width: 64ch; color: var(--muted); }
+.walkthrough > div > h2 { margin: 8px 0 10px; }
+.steps { margin: 26px 0 0; padding: 0; list-style: none; display: grid; gap: 16px; }
+.step { overflow: hidden; border: 1px solid var(--line); border-radius: 13px; background: var(--surface); }
+.stepHeading { display: flex; align-items: flex-start; gap: 13px; padding: clamp(16px, 3vw, 24px); }
+.stepHeading h3 { margin: 1px 0 7px; font-size: clamp(1.12rem, 2vw, 1.37rem); }
+.stepHeading p { max-width: 62ch; color: var(--muted); line-height: 1.65; }
+.number { flex: 0 0 33px; display: grid; place-items: center; height: 33px; border: 1px solid #414d30; border-radius: 6px; color: var(--accent); background: #222a19; font: 600 .78rem/1 var(--font-mono); }
+.figure { margin: 0; padding: 12px; display: grid; justify-items: center; background: #101312; border-top: 1px solid var(--line); }
+.figure a { position: relative; display: block; max-width: 100%; }
+.figure[data-shape="portrait"] a { width: min(100%, 360px); }
+.figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 7px; }
+.expand { position: absolute; inset: auto 9px 9px auto; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 6px; border: 1px solid #434a40; background: #141916; color: var(--foreground); }
+.figure a:hover .expand { color: var(--accent); border-color: var(--accent); }
+.output { margin: 0; overflow-x: auto; padding: 16px 24px; border-top: 1px solid var(--line); background: #101312; color: #d7e4ce; font: 500 .85rem/1.6 var(--font-mono); }

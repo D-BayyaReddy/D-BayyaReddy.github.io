@@ -4,7 +4,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { projects, type Project } from "@/lib/projects";
+import { walkthroughs } from "@/lib/walkthroughs";
 import { ProjectVisual } from "@/components/portfolio/ProjectCard";
+import ProjectWalkthrough from "@/components/portfolio/ProjectWalkthrough";
 import styles from "@/components/portfolio/Projects.module.css";
 
 type ProjectPageProps = { params: Promise<{ slug: string }> };
@@ -71,6 +73,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
   if (!project) notFound();
 
+  const demo = walkthroughs[project.slug];
   const next = projects[(index + 1) % projects.length];
   const previous = projects[(index + projects.length - 1) % projects.length];
 
@@ -122,7 +125,8 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               <h2>On this page</h2>
               <ul>
                 {contents.map(({ id, label }) => <li key={id}><a href={`#${id}`}>{label}</a></li>)}
-                {project.gallery?.length ? <li><a href="#gallery">Screens</a></li> : null}
+                {demo && <li><a href="#walkthrough">Demo walkthrough</a></li>}
+                {!demo && project.gallery?.length ? <li><a href="#gallery">Screens</a></li> : null}
               </ul>
             </nav>
           </aside>
@@ -139,6 +143,8 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                 <p>{project.scope}</p>
               </div>
             </section>
+
+            {demo && <ProjectWalkthrough demo={demo} />}
 
             <section id="features" aria-labelledby="features-title">
               <h2 id="features-title">What it does</h2>
@@ -162,7 +168,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               <ProjectNotes notes={project.decisions} />
             </section>
 
-            {project.gallery?.length ? (
+            {!demo && project.gallery?.length ? (
               <section id="gallery" aria-labelledby="gallery-title">
                 <h2 id="gallery-title">Screens from the build</h2>
                 <div className={styles.gallery}>
